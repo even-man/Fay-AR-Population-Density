@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FayAr Population</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+      <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+     <script src="https://unpkg.com/esri-leaflet@3/dist/esri-leaflet.js"></script>
+</head>
+<body>
+    <div class="container">
+
+        <div>
+            <h2>Fayetteville, AR Population Explorer</h2>
+            <p>Click on the map below to view the total estimated population within a given radius. Hover on population estimate points to view their estimated population. Toggle checkboxes to view Razorback Transit bus stops, and gain a visual on how many people are served by a bus stop in a given radius.</p>
+            <p>Data is returned from Fayetteville, AR GIS services. More information can be found <a target="_blank" href="https://www.fayetteville-ar.gov/384/GIS-Interactive-Maps">here</a>.</p>
+        </div>
+
+        <hr></hr>
+
+        <div>
+            <table class="map-toggles">
+                <tbody>
+                    <tr>
+                        <td>
+                            <label for="input-rzbt">Razorback Transit</label>
+                        </td>
+                        <td>
+                            <input id="input-rzbt"
+                                   type="checkbox"
+                                   checked="true">
+                            </input>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <label for="input-marker-radius">Marker Radius (Meters)</label>
+                        </td>
+                        <td>
+                            <input id="input-marker-radius"
+                                   type="number" 
+                                   min="100"
+                                   max="1600"
+                                   value="400">
+                           </input>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <hr></hr>
+
+        <div class="toolbar">
+
+            <div class="spacer"></div>
+            <button id="btn-reset-markers" class="toolbar-btn">
+                Reset Markers
+            </button>
+            <button id="btn-reset-zoom" class="toolbar-btn">
+                Reset Zoom
+            </button>
+        </div>
+        <div id="map">
+            <div id="marker-label" class="toolbar-btn">
+                <div id="marker-lat" class="chip">Lat: 0.0000</div>
+                <div id="marker-lng" class="chip">Lng: 0.0000</div>
+                <div id="pop-zone" class="chip">Estimated Zone Population: 0</div>
+            </div>
+        </div>
+        <script src="script.js"></script>
+
+    </div>
+
+    
+</body>
+
+<footer>
+    <div>
+    <a href="https://github.com/even-man" target="_blank">Github</a> / 
+    <a href="mailto:sdmandev@gmail.com" target="_blank">Email</a>
+  </div>
+</footer>
+
+</html>
